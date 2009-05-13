@@ -18,18 +18,27 @@
 # Product-specific compile-time definitions.
 #
 
-ifneq ($(BUILD_TINY_ANDROID), true)
-	BOARD_HAVE_BLUETOOTH := true
-	BOARD_GPS_LIBRARIES := libgps
-	BOARD_CAMERA_LIBRARIES := libcamera
-endif   # !BUILD_TINY_ANDROID
+ifeq ($(QC_PROP),true)
 
-BOARD_OPENCORE_LIBRARIES := libOmxCore
-BOARD_OPENCORE_FLAGS := -DHARDWARE_OMX=1
+    BOARD_USES_QCOM_HARDWARE := true
+    BOARD_USES_QCOM_8x_CHIPSET := true
+    BOARD_USES_ADRENO_200 :=true
+    
+    ifneq ($(BUILD_TINY_ANDROID), true)
+    BOARD_HAVE_BLUETOOTH := true
+    BOARD_GPS_LIBRARIES := libgps
+    BOARD_CAMERA_LIBRARIES := libcamera
+    endif   # !BUILD_TINY_ANDROID
 
-BOARD_USES_QCOM_HARDWARE := true
-BOARD_USES_QCOM_8x_CHIPSET := true
-BOARD_USES_ADRENO_200 :=true
+    BOARD_OPENCORE_LIBRARIES := libOmxCore
+    BOARD_OPENCORE_FLAGS := -DHARDWARE_OMX=1
+
+else
+    BOARD_USES_GENERIC_AUDIO := true
+    USE_CAMERA_STUB := true
+    
+endif # QC_PROP
+
 
 TARGET_NO_BOOTLOADER := true
 TARGET_NO_KERNEL := false
