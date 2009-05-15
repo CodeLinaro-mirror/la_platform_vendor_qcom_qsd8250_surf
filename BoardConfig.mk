@@ -24,11 +24,17 @@ ifeq ($(QC_PROP),true)
     BOARD_USES_QCOM_8x_CHIPSET := true
     BOARD_USES_ADRENO_200 :=true
     
-    ifneq ($(BUILD_TINY_ANDROID), true)
+    ifeq ($(BUILD_TINY_ANDROID), true)
+    subdirs += \
+      vendor/qcom-proprietary/diag \
+      vendor/qcom-proprietary/kernel-tests \
+      vendor/qcom-proprietary/modem \
+      vendor/qcom-proprietary/oncrpc
+    else
     BOARD_HAVE_BLUETOOTH := true
     BOARD_GPS_LIBRARIES := libgps
     BOARD_CAMERA_LIBRARIES := libcamera
-    endif   # !BUILD_TINY_ANDROID
+    endif   # BUILD_TINY_ANDROID
 
     BOARD_OPENCORE_LIBRARIES := libOmxCore
     BOARD_OPENCORE_FLAGS := -DHARDWARE_OMX=1
