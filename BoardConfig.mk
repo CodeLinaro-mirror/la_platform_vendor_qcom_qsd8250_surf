@@ -32,7 +32,7 @@ ifeq ($(QC_PROP),true)
       vendor/qcom-proprietary/oncrpc
     else
     BOARD_HAVE_BLUETOOTH := true
-    BOARD_GPS_LIBRARIES := libgps
+    BOARD_GPS_LIBRARIES := libloc_api
     BOARD_CAMERA_LIBRARIES := libcamera
     endif   # BUILD_TINY_ANDROID
 
