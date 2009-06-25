@@ -14,7 +14,7 @@ if state.run()
   break
 
 &pagesize=0x800
-&hdr=0x16001000
+&hdr=0x24001000
 
 ; 000 magic
 ; 008 kernel_size

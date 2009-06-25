@@ -40,11 +40,11 @@ global &NANDWRITE
 ; configure your memory layout, binary images, and commandline below:
 ; ----------------------------------------------------------------------
 
-&KERNEL_ADDR=        0x16008000
-&RAMDISK_ADDR=       0x1A000000
-&TAGS_ADDR=          0x16000100
+&KERNEL_ADDR=        0x24008000
+&RAMDISK_ADDR=       0x28000000
+&TAGS_ADDR=          0x24000100
 &SECOND_STAGE_ADDR=  0x00300000
-&SYSTEM_IMG_ADDR=    0x1A000000
+&SYSTEM_IMG_ADDR=    0x28000000
 
 &MACHINE_ID=         0x59f ; halibut
 ;&MACHINE_ID=         0x5a0 ; trout
