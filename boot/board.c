@@ -46,7 +46,7 @@ ptentry PTABLE[] = {
 
 const char *board_cmdline(void) 
 {
-    return "mem=160M androidboot.console=ttyMSM2 console=ttyMSM2";
+    return "androidboot.console=ttyMSM2 console=ttyMSM2";
 }
 
 unsigned board_machtype(void)
