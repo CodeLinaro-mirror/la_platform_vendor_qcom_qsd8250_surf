@@ -26,7 +26,6 @@ key 11    0
 key 158   BACK              WAKE_DROPPED
 key 230   HOME              WAKE
 key 60    SOFT_RIGHT        WAKE
-key 107   ENDCALL           WAKE_DROPPED
 key 62    ENDCALL           WAKE_DROPPED
 key 229   MENU         WAKE_DROPPED
 key 59    MENU         WAKE_DROPPED
@@ -43,7 +42,6 @@ key 105   DPAD_LEFT         WAKE_DROPPED
 key 106   DPAD_RIGHT        WAKE_DROPPED
 key 115   VOLUME_UP
 key 114   VOLUME_DOWN
-key 116   POWER             WAKE
 key 212   SLASH
 key 213   DEL               WAKE_DROPPED
 key 355   DEL               WAKE_DROPPED
