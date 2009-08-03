@@ -1,4 +1,5 @@
 PRODUCT_PACKAGES := \
+    Email \
     IM \
     VoiceDialer \
     SdkSetup
