@@ -39,6 +39,7 @@ else
     
 endif # QC_PROP
 
+TARGET_HAVE_TSLIB := true
 
 TARGET_NO_BOOTLOADER := true
 TARGET_NO_KERNEL := false
