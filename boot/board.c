@@ -21,13 +21,11 @@
 
 ptentry PTABLE[] = {
     {
-        //.start = 360,
         .start = 420,
         .length = 40,
         .name = "boot",
     },
     {
-        //.start = 416,
         .start = 476,
         .length = 40,
         .name = "cache",
@@ -43,16 +41,13 @@ ptentry PTABLE[] = {
         .name = "splash",
     },
     {
-        //.start = 416,
         .start = 559,
-        .length = 512,
+        .length = 552,
         .name = "system",
     },
     {
-        //.start = 928,
-        .start = 1071,
-        //.length =  95 + 1024,
-        .length =  976,
+        .start = 1111,
+        .length = 936,
         .name = "userdata",
     },
     {
