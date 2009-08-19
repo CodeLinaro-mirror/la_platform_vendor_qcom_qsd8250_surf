@@ -16,7 +16,7 @@
 LOCAL_PATH := $(call my-dir)
 
 ifeq ($(KERNEL_DEFCONFIG),)
-    KERNEL_DEFCONFIG := qsd8650_defconfig
+    KERNEL_DEFCONFIG := qsd8650-perf_defconfig
 endif
 
 include kernel/AndroidKernel.mk
