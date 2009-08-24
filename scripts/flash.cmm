@@ -11,7 +11,7 @@ local &result
 global &img_size
 local &status
 
-ENTRY &arg_ptn &arg_img &arg_extra
+ENTRY &arg_ptn &arg_img &arg_extra &arg_mode
 do setup.cmm
 
 if ("&arg_extra"!="again")
@@ -30,7 +30,14 @@ if ("&arg_extra"!="again")
 (
   sys.down
   sys.cpu scorpion
-  sys.jtagclock rtck
+  if ("&arg_mode"=="parallel")
+  (
+    sys.jtagclock 5Mhz
+  )
+  else
+  (
+    sys.jtagclock rtck
+  )
   sys.mode attach
   if state.run() 
   (
