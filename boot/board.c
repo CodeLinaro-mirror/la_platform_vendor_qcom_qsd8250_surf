@@ -19,7 +19,7 @@
 #include <boot/flash.h>
 #include <qsd8k/shared.h>
 
-static unsigned apps_flash_start = 380;
+static unsigned apps_flash_start = 595;
 ptentry PTABLE[] = {
     {
         .start = 40,
@@ -48,7 +48,7 @@ ptentry PTABLE[] = {
     },
     {
         .start = 731,
-        .length = 936,
+        .length = 721,
         .name = "userdata",
     },
     {
