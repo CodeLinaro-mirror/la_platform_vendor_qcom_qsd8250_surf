@@ -53,6 +53,8 @@ TARGET_BOOTLOADER_LIBS := \
 TARGET_BOOTLOADER_LINK_SCRIPT := \
 	vendor/qcom/$(TARGET_PRODUCT)/boot/boot.ld
 
+TARGET_BOOTLOADER_BOARD_NAME := 8x50
+
 TARGET_GLOBAL_CFLAGS += -mfpu=vfp -mfloat-abi=softfp
 TARGET_GLOBAL_CPPFLAGS += -mfpu=vfp -mfloat-abi=softfp
 TARGET_CPU_ABI := armeabi
