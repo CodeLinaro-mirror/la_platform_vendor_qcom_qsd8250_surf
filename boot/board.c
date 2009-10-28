@@ -42,12 +42,12 @@ ptentry PTABLE[] = {
     },
     {
         .start = 559,
-        .length = 552,
+        .length = 602,
         .name = "system",
     },
     {
-        .start = 1111,
-        .length = 936,
+        .start = 1161,
+        .length = 886,
         .name = "userdata",
     },
     {
