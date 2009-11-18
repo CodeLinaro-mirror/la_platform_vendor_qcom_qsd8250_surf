@@ -14,47 +14,23 @@
 #
 
 # config.mk
-# 
+#
 # Product-specific compile-time definitions.
 #
 
-ifeq ($(QC_PROP),true)
-
-    BOARD_USES_QCOM_HARDWARE := true
-    BOARD_USES_ADRENO_200 :=true
-    
-    ifneq ($(BUILD_TINY_ANDROID), true)
-    BOARD_HAVE_BLUETOOTH := true
-    BOARD_GPS_LIBRARIES := libloc_api
-    BOARD_CAMERA_LIBRARIES := libcamera
-    endif   # !BUILD_TINY_ANDROID
-
-    BOARD_OPENCORE_LIBRARIES := libOmxCore
-    BOARD_OPENCORE_FLAGS := -DHARDWARE_OMX=1
-
-else
-    BOARD_USES_GENERIC_AUDIO := true
-    USE_CAMERA_STUB := true
-    
-endif # QC_PROP
-
-#TARGET_HAVE_TSLIB := true
+USE_CAMERA_STUB := true
 
 TARGET_NO_BOOTLOADER := true
-TARGET_NO_KERNEL := false
+TARGET_NO_KERNEL := true
 TARGET_NO_RADIOIMAGE := true
-
-TARGET_BOOTLOADER_LIBS := \
-	libboot_board_qsd8250_surf \
-	libboot_arch_qsd8k \
-	libboot_arch_armv6
-
-TARGET_BOOTLOADER_LINK_SCRIPT := \
-	vendor/qcom/$(TARGET_PRODUCT)/boot/boot.ld
 
 TARGET_GLOBAL_CFLAGS += -mfpu=vfp -mfloat-abi=softfp
 TARGET_GLOBAL_CPPFLAGS += -mfpu=vfp -mfloat-abi=softfp
 TARGET_CPU_ABI := armeabi
+TARGET_ARCH_VARIANT := armv7-a
+ARCH_ARM_HAVE_TLS_REGISTER := true
+
+TARGET_HARDWARE_3D := false
 TARGET_BOARD_PLATFORM := qsd8k
 
-BOARD_KERNEL_CMDLINE := console=ttyMSM2,115200n8 androidboot.hardware=qcom
+BOARD_KERNEL_CMDLINE := console=ttyDCC0 androidboot.hardware=qcom

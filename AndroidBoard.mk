@@ -15,32 +15,15 @@
 
 LOCAL_PATH := $(call my-dir)
 
-ifeq ($(KERNEL_DEFCONFIG),)
-    KERNEL_DEFCONFIG := qsd8650-perf_defconfig
+ifeq ($(TARGET_PREBUILT_KERNEL),)
+TARGET_PREBUILT_KERNEL := $(LOCAL_PATH)/kernel
 endif
-
-include kernel/AndroidKernel.mk
 
 file := $(INSTALLED_KERNEL_TARGET)
 ALL_PREBUILT += $(file)
-$(file) : $(TARGET_PREBUILT_KERNEL) | $(ACP)
-	$(transform-prebuilt-to-target)
+$(file): $(TARGET_PREBUILT_KERNEL) | $(ACP)
+      $(transform-prebuilt-to-target)
 
-file := $(TARGET_OUT_KEYLAYOUT)/surf_keypad.kl
-ALL_PREBUILT += $(file)
-$(file) : $(LOCAL_PATH)/surf_keypad.kl | $(ACP)
-	$(transform-prebuilt-to-target)
-
-file := $(TARGET_OUT_KEYLAYOUT)/8k_handset.kl
-ALL_PREBUILT += $(file)
-$(file) : $(LOCAL_PATH)/8k_handset.kl | $(ACP)
-        $(transform-prebuilt-to-target)
+LOCAL_PATH := vendor/qcom/qsd8250_surf
 
 include $(CLEAR_VARS)
-LOCAL_SRC_FILES := surf_keypad.kcm
-include $(BUILD_KEY_CHAR_MAP)
-
-# to build the bootloader you need the common boot stuff,
-# the architecture specific stuff, and the board specific stuff
-include vendor/qcom/$(TARGET_PRODUCT)/boot/Android.mk
-# include bootloader/legacy/Android.mk
