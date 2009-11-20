@@ -18,7 +18,28 @@
 # Product-specific compile-time definitions.
 #
 
-USE_CAMERA_STUB := true
+ifeq ($(QC_PROP),true)
+
+    BOARD_USES_QCOM_HARDWARE := true
+    BOARD_USES_ADRENO_200 :=true
+
+    ifneq ($(BUILD_TINY_ANDROID), true)
+    BOARD_HAVE_BLUETOOTH := true
+    BOARD_GPS_LIBRARIES := libloc_api
+#   BOARD_CAMERA_LIBRARIES := libcamera
+    USE_CAMERA_STUB := true
+    endif   # !BUILD_TINY_ANDROID
+
+    BOARD_OPENCORE_LIBRARIES := libOmxCore
+    BOARD_OPENCORE_FLAGS := -DHARDWARE_OMX=1
+
+else
+    BOARD_USES_GENERIC_AUDIO := true
+    USE_CAMERA_STUB := true
+
+endif # QC_PROP
+
+#TARGET_HAVE_TSLIB := true
 
 TARGET_NO_BOOTLOADER := true
 TARGET_NO_KERNEL := true
