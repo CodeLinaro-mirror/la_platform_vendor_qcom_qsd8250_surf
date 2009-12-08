@@ -56,5 +56,5 @@ TARGET_BOARD_PLATFORM := qsd8k
 BOARD_KERNEL_BASE    := 0x20000000
 BOARD_NAND_PAGE_SIZE := 2048
 
-BOARD_KERNEL_CMDLINE := console=ttyDCC0 androidboot.hardware=qcom
+BOARD_KERNEL_CMDLINE := console=ttyDCC0 pmem_kernel_ebi1_size=0x200000 androidboot.hardware=qcom
 BOARD_EGL_CFG := vendor/qcom/$(TARGET_PRODUCT)/egl.cfg
