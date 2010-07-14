@@ -78,9 +78,14 @@ $(file) : $(LOCAL_PATH)/vold.fstab | $(ACP)
 #----------------------------------------------------------------------
 ifneq ($(BUILD_TINY_ANDROID), true)
 RGB2565 := $(HOST_OUT_EXECUTABLES)/rgb2565$(HOST_EXECUTABLE_SUFFIX)
-init_splash := $(TARGET_ROOT_OUT)/initlogo.rle
 
-$(init_splash): $(LOCAL_PATH)/initlogo.png | $(RGB2565)
+initlogo := $(TARGET_ROOT_OUT)/initlogo.rle
+$(initlogo): $(LOCAL_PATH)/initlogo.png | $(RGB2565)
 	convert -depth 8 $^ rgb:- | $(RGB2565) -rle > $@
-ALL_PREBUILT += $(init_splash)
+ALL_PREBUILT += $(initlogo)
+
+splash_img:= $(PRODUCT_OUT)/splash.img
+$(splash_img): $(LOCAL_PATH)/initlogo.png | $(RGB2565)
+	convert -depth 8 $^ rgb:- | $(RGB2565) > $@
+ALL_PREBUILT += $(splash_img)
 endif
