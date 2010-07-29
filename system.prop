@@ -17,3 +17,8 @@ DEVICE_PROVISIONED=1
 #persist.maxcpukhz=768400
 debug.sf.hw=0
 dalvik.vm.heapsize=24m
+
+#
+# system props for the data modules
+#
+ro.use_data_netmgrd=false
