@@ -81,6 +81,7 @@ RGB2565 := $(HOST_OUT_EXECUTABLES)/rgb2565$(HOST_EXECUTABLE_SUFFIX)
 
 initlogo := $(TARGET_ROOT_OUT)/initlogo.rle
 $(initlogo): $(LOCAL_PATH)/initlogo.png | $(RGB2565)
+	mkdir -p $(TARGET_ROOT_OUT)
 	convert -depth 8 $^ rgb:- | $(RGB2565) -rle > $@
 ALL_PREBUILT += $(initlogo)
 
