@@ -40,8 +40,8 @@ key 103   DPAD_UP           WAKE_DROPPED
 key 102   ENDCALL           WAKE_DROPPED
 key 105   DPAD_LEFT         WAKE_DROPPED
 key 106   DPAD_RIGHT        WAKE_DROPPED
-key 115   VOLUME_UP
-key 114   VOLUME_DOWN
+key 115   VOLUME_UP         WAKE_DROPPED
+key 114   VOLUME_DOWN       WAKE_DROPPED
 key 212   SLASH
 key 213   DEL               WAKE_DROPPED
 key 355   DEL               WAKE_DROPPED
