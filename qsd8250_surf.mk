@@ -1,8 +1,7 @@
 PRODUCT_PACKAGES := \
     Email \
     IM \
-    VoiceDialer \
-    SdkSetup
+    VoiceDialer
 
 
 $(call inherit-product, build/target/product/generic.mk)
