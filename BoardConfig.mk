@@ -64,7 +64,14 @@ QCOM_TARGET_PRODUCT := qsd8250_surf
 BOARD_KERNEL_BASE    := 0x20000000
 BOARD_NAND_PAGE_SIZE := 2048
 
-BOARD_KERNEL_CMDLINE := console=ttyDCC0 androidboot.hardware=qcom
+ifeq ($(ENABLE_SERIAL_CONSOLE),true)
+    BOARD_KERNEL_CMDLINE := console=ttyMSM2,115200n8 console=ttyDCC0 androidboot.hardware=qcom
+
+else
+    BOARD_KERNEL_CMDLINE := console=ttyDCC0 androidboot.hardware=qcom
+
+endif # ENABLE_SERIAL_CONSOLE
+
 BOARD_EGL_CFG := device/qcom/$(TARGET_PRODUCT)/egl.cfg
 
 BOARD_BOOTIMAGE_PARTITION_SIZE := 0x00500000
