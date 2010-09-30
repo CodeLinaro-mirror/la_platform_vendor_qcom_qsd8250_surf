@@ -22,3 +22,8 @@ dalvik.vm.heapsize=24m
 # system props for the data modules
 #
 ro.use_data_netmgrd=false
+
+#
+# system prop for opengles version 2
+#
+ro.opengles.version=131072
