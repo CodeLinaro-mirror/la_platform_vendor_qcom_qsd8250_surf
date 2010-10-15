@@ -18,10 +18,11 @@ DEVICE_PROVISIONED=1
 debug.sf.hw=0
 dalvik.vm.heapsize=24m
 
-media.stagefright.enable-player=true \
-media.stagefright.enable-meta=false  \
-media.stagefright.enable-scan=false   \
+media.stagefright.enable-player=true
+media.stagefright.enable-meta=false
+media.stagefright.enable-scan=false
 media.stagefright.enable-http=true
+
 #
 # system props for the data modules
 #
